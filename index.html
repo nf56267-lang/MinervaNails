@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minerva Nails - Presupuesto Oficial</title>
+    <style>
+        :root { --bordo: #630d16; --rosa-viejo: #d4a3a3; --rosa-claro: #fcf1f1; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--rosa-claro); color: #333; padding: 15px; margin: 0; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 25px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .header { text-align: center; margin-bottom: 20px; }
+        h1 { color: var(--bordo); margin: 0; font-size: 1.8rem; letter-spacing: 2px; text-transform: uppercase; }
+        .subtitle { color: var(--rosa-viejo); font-size: 0.8rem; letter-spacing: 2px; }
+        .info-box { background: #fff5f5; border: 1px solid var(--bordo); padding: 12px; border-radius: 12px; margin-bottom: 20px; font-size: 0.8rem; color: var(--bordo); line-height: 1.4; }
+        .section-title { color: var(--bordo); font-size: 0.9rem; font-weight: bold; margin: 20px 0 10px; text-transform: uppercase; border-bottom: 1px solid var(--rosa-claro); padding-bottom: 5px; }
+        select, input[type="number"] { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--rosa-claro); margin-bottom: 10px; font-size: 1rem; background: #fffcfc; color: var(--bordo); outline: none; box-sizing: border-box; }
+        #infoTecnica { display: none; background: #fff9fa; padding: 15px; border-radius: 15px; border: 1px dashed var(--rosa-viejo); margin-bottom: 20px; font-size: 0.85rem; line-height: 1.4; }
+        #infoTecnica strong { color: var(--bordo); display: block; margin-bottom: 5px; text-transform: uppercase; font-size: 0.75rem; }
+        .grid-designs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .item { background: #fffcfc; border: 1px solid var(--rosa-claro); padding: 10px; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.85rem; color: #555; }
+        .item-row { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .item small { font-size: 0.65rem; color: #999; margin-top: 4px; font-weight: 500; }
+        .item input { width: 45px; margin: 0; padding: 5px; border-radius: 5px; text-align: center; border: 1px solid var(--rosa-viejo); }
+        .check-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .check-item { display: flex; align-items: center; justify-content: center; padding: 12px; border: 1px solid var(--rosa-claro); border-radius: 12px; font-size: 0.8rem; font-weight: bold; cursor: pointer; background: white; transition: 0.2s; }
+        .check-item input { margin-right: 8px; accent-color: var(--bordo); }
+        .check-item.active { background: var(--bordo); color: white; border-color: var(--bordo); }
+        .total-box { background: var(--bordo); color: white; padding: 25px; border-radius: 20px; text-align: center; margin-top: 30px; position: relative; }
+        .total-box b { display: block; font-size: 2.5rem; margin-top: 5px; color: var(--rosa-viejo); }
+        .approx-tag { position: absolute; top: -10px; right: 10px; background: var(--rosa-viejo); color: white; font-size: 0.6rem; padding: 4px 10px; border-radius: 20px; font-weight: bold; }
+        .btn-ws { display: block; background: #25d366; color: white; text-align: center; padding: 15px; border-radius: 12px; text-decoration: none; font-weight: bold; margin-top: 15px; font-size: 1rem; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3); border: none; width: 100%; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Minerva Nails</h1>
+        <div class="subtitle">Presupuesto Inteligente</div>
+    </div>
+
+    <div class="info-box">
+        <strong>⚠️ Importante:</strong> El valor final se confirma en mesa. Este cálculo es una guía según tus opciones.
+    </div>
+
+    <div class="section-title">1. ¿Tenés material previo?</div>
+    <div class="check-group">
+        <label class="check-item" id="lRetoque"><input type="checkbox" id="cRetoque" onchange="update()"> Retoque</label>
+        <label class="check-item" id="lRetiro"><input type="checkbox" id="cRetiro" onchange="update()"> Retiro</label>
+    </div>
+
+    <div class="section-title">2. Técnica base</div>
+    <select id="tBase" onchange="update()">
+        <option value="semi">Solo Semipermanente</option>
+        <option value="k_gel">Kapping Gel (Builder)</option>
+        <option value="k_poly">Kapping Polygel</option>
+        <option value="e_poly">Esculpidas Polygel</option>
+    </select>
+
+    <div id="infoTecnica"><div id="textoExplicativo"></div></div>
+
+    <div id="largoBox">
+        <div class="section-title">3. Largo deseado</div>
+        <select id="tLargo" onchange="update()">
+            <option value="0">Natural</option>
+            <option value="35">Largo Medio (Nivel 2-3)</option>
+            <option value="90">Largo Especial (Nivel 4-5)</option>
+            <option value="150">Largo Premium (Nivel 6+)</option>
+        </select>
+    </div>
+
+    <div class="section-title">4. Diseño (Cant. Uñas)</div>
+    <div class="item" style="margin-bottom:10px; border: 1px solid var(--rosa-viejo); flex-direction: row; align-items: center; padding: 15px;">
+        Colores de esmalte: <input type="number" id="iCol" value="1" min="1" oninput="update()">
+    </div>
+    
+    <div class="grid-designs">
+        <div class="item"><div class="item-row">Cromo <input type="number" id="iCro" value="0" oninput="update()"></div><small>Efecto espejo metálico.</small></div>
+        <div class="item"><div class="item-row">Aurora <input type="number" id="iAurP" value="0" oninput="update()"></div><small>Efecto tornasol perlado.</small></div>
+        <div class="item"><div class="item-row">Relieve Cromo <input type="number" id="iRelCr" value="0" oninput="update()"></div><small>Relieves efecto espejo.</small></div>
+        <div class="item"><div class="item-row">Relieve <input type="number" id="iRel" value="0" oninput="update()"></div><small>Relieves transparentes.</small></div>
+        <div class="item"><div class="item-row">Baby Boomer <input type="number" id="iBB" value="0" oninput="update()"></div><small>Efecto degradado.</small></div>
+        <div class="item"><div class="item-row">Aura <input type="number" id="iAur" value="0" oninput="update()"></div><small>Efecto difuminado.</small></div>
+        <div class="item"><div class="item-row">Nail Art <input type="number" id="iArt" value="0" oninput="update()"></div><small>Dibujos a mano alzada.</small></div>
+        <div class="item"><div class="item-row">Cristales <input type="number" id="iStr" value="0" oninput="update()"></div><small>Piedritas / Strass.</small></div>
+    </div>
+
+    <div class="total-box">
+        <div class="approx-tag">ESTIMADO</div>
+        <span id="labelTotal">Total aproximado:</span>
+        <b id="total">$0</b>
+    </div>
+
+    <button type="button" onclick="enviarAlWhatsApp()" class="btn-ws">📩 Consultar disponibilidad</button>
+</div>
+
+<script>
+    // VERIFICACIÓN DE PRECIOS BASE (Costo material/tiempo x 10)
+    const PRECIOS = {
+        preparacion: 2360, 
+        semi: 0, 
+        k_gel: 510, 
+        k_poly: 750, 
+        e_poly: 930,
+        retoque: 850, 
+        retiro: 1100, 
+        esmalte: 25, 
+        babyBoomer: 108, 
+        aura: 115, 
+        cromo: 140, 
+        efectoAurora: 80, 
+        nailArt: 100, 
+        relieveTrans: 80, 
+        relieveCromo: 160, 
+        cristales: 45
+    };
+    
+    // GANANCIA x4
+    const MARGEN = 4; 
+
+    function update() {
+        const tec = document.getElementById('tBase').value;
+        const retq = document.getElementById('cRetoque').checked;
+        const retr = document.getElementById('cRetiro').checked;
+        const infoDiv = document.getElementById('infoTecnica');
+        const textoDiv = document.getElementById('textoExplicativo');
+        
+        document.getElementById('lRetoque').className = retq ? 'check-item active' : 'check-item';
+        document.getElementById('lRetiro').className = retr ? 'check-item active' : 'check-item';
+        document.getElementById('largoBox').style.display = (tec === 'semi') ? 'none' : 'block';
+
+        if (tec === 'k_gel') {
+            infoDiv.style.display = 'block';
+            textoDiv.innerHTML = "<strong>✨ Recomendación Minerva:</strong> Ideal para uñas sanas que necesitan un refuerzo flexible y natural.";
+        } else if (tec === 'k_poly') {
+            infoDiv.style.display = 'block';
+            textoDiv.innerHTML = "<strong>✨ Recomendación Minerva:</strong> Ideal para uñas muy débiles o que se quiebran con facilidad. Máxima resistencia.";
+        } else { infoDiv.style.display = 'none'; }
+
+        // Cálculo Base
+        let costoBase = PRECIOS.preparacion + PRECIOS[tec] + parseFloat(document.getElementById('tLargo').value * 10);
+        
+        if(retq) costoBase += PRECIOS.retoque;
+        if(retr) costoBase += PRECIOS.retiro;
+
+        // Suma de Diseños
+        costoBase += (document.getElementById('iCol').value * PRECIOS.esmalte);
+        costoBase += (document.getElementById('iBB').value * PRECIOS.babyBoomer);
+        costoBase += (document.getElementById('iAur').value * PRECIOS.aura);
+        costoBase += (document.getElementById('iCro').value * PRECIOS.cromo);
+        costoBase += (document.getElementById('iAurP').value * PRECIOS.efectoAurora);
+        costoBase += (document.getElementById('iArt').value * PRECIOS.nailArt);
+        costoBase += (document.getElementById('iRel').value * PRECIOS.relieveTrans);
+        costoBase += (document.getElementById('iRelCr').value * PRECIOS.relieveCromo);
+        costoBase += (document.getElementById('iStr').value * PRECIOS.cristales);
+
+        const precioFinal = Math.round(costoBase * MARGEN);
+        document.getElementById('total').innerText = '$' + precioFinal.toLocaleString('es-AR');
+    }
+
+    function enviarAlWhatsApp() {
+        const monto = document.getElementById('total').innerText;
+        const textoChat = "Hola Minerva! 👋 Calculé mi presupuesto aproximado y el total es de " + monto + ". Me gustaría consultarte disponibilidad y confirmarlo enviándote la foto del diseño. 📸";
+        
+        // El link directo de WhatsApp con el mensaje
+        const url = "https://wa.me/543624034336?text=" + encodeURIComponent(textoChat);
+        
+        window.open(url, '_blank');
+    }
+
+    update();
+</script>
+</body>
+</html>
